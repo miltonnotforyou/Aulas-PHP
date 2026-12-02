@@ -1,13 +1,6 @@
 <?php
-// Garante que a sessão está ativa para lermos o carrinho
-if (!isset($_SESSION)) {
-    session_start();
-}
-
-// Lógica para contar os itens do carrinho
 $total_itens_carrinho = 0;
 if (isset($_SESSION['carrinho']) && !empty($_SESSION['carrinho'])) {
-    // array_sum soma todas as quantidades salvas (ex: 2 Lâmpadas + 1 Hub = 3 itens)
     $total_itens_carrinho = array_sum($_SESSION['carrinho']);
 }
 ?>

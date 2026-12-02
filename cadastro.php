@@ -1,3 +1,9 @@
+<?php
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -71,12 +77,12 @@
 
                                 <div class="col-md-3 mt-2">
                                     <label for="CPF"><strong class="text-danger">*</strong> CPF</label>
-                                    <input type="text" name="CPF" id="CPF" class="form-control" placeholder="000.000.000-00" maxlength="14" required>
+                                    <input type="text" name="cpf" id="CPF" class="form-control" placeholder="000.000.000-00" maxlength="14" required>
                                 </div>
 
                                 <div class="col-md-3 mt-2">
                                     <label for="RG">RG</label>
-                                    <input type="text" name="RG" id="RG" class="form-control" placeholder="00.000.000-A" maxlength="12">
+                                    <input type="text" name="rg" id="RG" class="form-control" placeholder="00.000.000-A" maxlength="12">
                                 </div>
                             </div>
                                 
