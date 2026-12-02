@@ -76,35 +76,34 @@ if(isset($_POST['editar']) && $_POST['editar'] === 'editar_cargo')
 }
 ####################################### EXCLUINDO Cargo #######################################
     
-    if(isset($_POST['deletar_cargo'])) 
+    if(isset($_POST['deletar_cargo']))
     {
-        $codigo = intval($_POST['deletar_cargo']); 
-
+        $codigo = intval($_POST['deletar_cargo']);
         $sql = "DELETE FROM cargo WHERE codigo_cargo = $codigo";
 
-        if(mysqli_query($conexao, $sql)) {
-            $_SESSION['mensagem'] = "Cargo excluído com sucesso!";
-        } else {
-            $numero_erro = mysqli_errno($conexao);
-
-            if($numero_erro == 1451) {
-                // 1. O banco bloqueou a exclusão. Agora, vamos contar quantos registros estão atrapalhando.
-                
-                $sql_conta = "SELECT COUNT(*) AS total FROM funcionario WHERE codigo_cargo = $codigo";
-                $resultado_conta = mysqli_query($conexao, $sql_conta);
-                
-                if($resultado_conta) {
-                    $linha = mysqli_fetch_assoc($resultado_conta);
-                    $quantidade = $linha['total'];
-                    
-                    $_SESSION['mensagem'] = "Aviso: Você não pode excluir este cargo. Existem $quantidade funcionário(s) vinculado(s) a este Cargo.";
-                } else {
-                    // Caso a consulta de contagem falhe por algum motivo
-                    $_SESSION['mensagem'] = "Aviso: Você não pode excluir este cargo, pois existem dados vinculados a ele.";
-                }
-
+        try {
+            if (mysqli_query($conexao, $sql)) {
+                $_SESSION['mensagem'] = "Cargo excluído com sucesso!";
             } else {
-                $_SESSION['mensagem'] = "Erro ao excluir Cargo!";
+                $_SESSION['mensagem'] = "Não foi possível excluir o cargo.";
+            }
+        } catch (mysqli_sql_exception $e) {
+            if ((int) $e->getCode() === 1451) {
+                try {
+                    $sql_conta = "SELECT COUNT(*) AS total FROM funcionario WHERE codigo_cargo = $codigo";
+                    $resultado_conta = mysqli_query($conexao, $sql_conta);
+                    $linha = $resultado_conta ? mysqli_fetch_assoc($resultado_conta) : null;
+                    if ($linha) {
+                        $quantidade = (int) $linha['total'];
+                        $_SESSION['mensagem'] = "Não é possível excluir o cargo. Existem $quantidade funcionário(s) vinculado(s) a este cargo.";
+                    } else {
+                        $_SESSION['mensagem'] = "Não é possível excluir o cargo porque existem dados vinculados.";
+                    }
+                } catch (mysqli_sql_exception $erro_contagem) {
+                    $_SESSION['mensagem'] = "Não é possível excluir o cargo porque existem dados vinculados.";
+                }
+            } else {
+                $_SESSION['mensagem'] = "Erro ao excluir cargo.";
             }
         }
 

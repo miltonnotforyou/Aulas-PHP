@@ -77,35 +77,34 @@ if(isset($_POST['editar']) && $_POST['editar'] === 'editar_categoria')
 
 ####################################### EXCLUINDO categoria #######################################
     
-    if(isset($_POST['deletar_categoria'])) 
+    if(isset($_POST['deletar_categoria']))
     {
-        $codigo = intval($_POST['deletar_categoria']); 
-
+        $codigo = intval($_POST['deletar_categoria']);
         $sql = "DELETE FROM categoria WHERE codigo_categoria = $codigo";
 
-        if(mysqli_query($conexao, $sql)) {
-            $_SESSION['mensagem'] = "categoria excluído com sucesso!";
-        } else {
-            $numero_erro = mysqli_errno($conexao);
-
-            if($numero_erro == 1451) {
-                // 1. O banco bloqueou a exclusão. Agora, vamos contar quantos registros estão atrapalhando.
-        
-                $sql_conta = "SELECT COUNT(*) AS total FROM produto WHERE codigo_categoria = $codigo";
-                $resultado_conta = mysqli_query($conexao, $sql_conta);
-                
-                if($resultado_conta) {
-                    $linha = mysqli_fetch_assoc($resultado_conta);
-                    $quantidade = $linha['total'];
-                    
-                    $_SESSION['mensagem'] = "Aviso: Você não pode excluir esta categoria. Existem $quantidade produto(s) vinculado(s) a esta categoria.";
-                } else {
-                    // Caso a consulta de contagem falhe por algum motivo
-                    $_SESSION['mensagem'] = "Aviso: Você não pode excluir esta categoria, pois existem dados vinculados a ela.";
-                }
-
+        try {
+            if (mysqli_query($conexao, $sql)) {
+                $_SESSION['mensagem'] = "Categoria excluído com sucesso!";
             } else {
-                $_SESSION['mensagem'] = "Erro ao excluir categoria!";
+                $_SESSION['mensagem'] = "Não foi possível excluir a categoria.";
+            }
+        } catch (mysqli_sql_exception $e) {
+            if ((int) $e->getCode() === 1451) {
+                try {
+                    $sql_conta = "SELECT COUNT(*) AS total FROM produto WHERE codigo_categoria = $codigo";
+                    $resultado_conta = mysqli_query($conexao, $sql_conta);
+                    $linha = $resultado_conta ? mysqli_fetch_assoc($resultado_conta) : null;
+                    if ($linha) {
+                        $quantidade = (int) $linha['total'];
+                        $_SESSION['mensagem'] = "Não é possível excluir a categoria. Existem $quantidade produto(s) vinculado(s) a esta categoria.";
+                    } else {
+                        $_SESSION['mensagem'] = "Não é possível excluir a categoria porque existem dados vinculados.";
+                    }
+                } catch (mysqli_sql_exception $erro_contagem) {
+                    $_SESSION['mensagem'] = "Não é possível excluir a categoria porque existem dados vinculados.";
+                }
+            } else {
+                $_SESSION['mensagem'] = "Erro ao excluir categoria.";
             }
         }
 

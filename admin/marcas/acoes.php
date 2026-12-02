@@ -74,35 +74,34 @@ if(isset($_POST['editar']) && $_POST['editar'] === 'editar_marca')
 }
 ####################################### EXCLUINDO marca #######################################
     
-    if(isset($_POST['deletar_marca'])) 
+    if(isset($_POST['deletar_marca']))
     {
-        $codigo = intval($_POST['deletar_marca']); 
-
+        $codigo = intval($_POST['deletar_marca']);
         $sql = "DELETE FROM marca WHERE codigo_marca = $codigo";
 
-        if(mysqli_query($conexao, $sql)) {
-            $_SESSION['mensagem'] = "marca excluído com sucesso!";
-        } else {
-            $numero_erro = mysqli_errno($conexao);
-
-            if($numero_erro == 1451) {
-                // 1. O banco bloqueou a exclusão. Agora, vamos contar quantos registros estão atrapalhando.
-               
-                $sql_conta = "SELECT COUNT(*) AS total FROM produto WHERE codigo_marca = $codigo";
-                $resultado_conta = mysqli_query($conexao, $sql_conta);
-                
-                if($resultado_conta) {
-                    $linha = mysqli_fetch_assoc($resultado_conta);
-                    $quantidade = $linha['total'];
-                    
-                    $_SESSION['mensagem'] = "Aviso: Você não pode excluir este marca. Existem $quantidade produto(s) vinculado(s) a este marca.";
-                } else {
-                    // Caso a consulta de contagem falhe por algum motivo
-                    $_SESSION['mensagem'] = "Aviso: Você não pode excluir este marca, pois existem dados vinculados a ele.";
-                }
-
+        try {
+            if (mysqli_query($conexao, $sql)) {
+                $_SESSION['mensagem'] = "Marca excluído com sucesso!";
             } else {
-                $_SESSION['mensagem'] = "Erro ao excluir marca!";
+                $_SESSION['mensagem'] = "Não foi possível excluir a marca.";
+            }
+        } catch (mysqli_sql_exception $e) {
+            if ((int) $e->getCode() === 1451) {
+                try {
+                    $sql_conta = "SELECT COUNT(*) AS total FROM produto WHERE codigo_marca = $codigo";
+                    $resultado_conta = mysqli_query($conexao, $sql_conta);
+                    $linha = $resultado_conta ? mysqli_fetch_assoc($resultado_conta) : null;
+                    if ($linha) {
+                        $quantidade = (int) $linha['total'];
+                        $_SESSION['mensagem'] = "Não é possível excluir a marca. Existem $quantidade produto(s) vinculado(s) a esta marca.";
+                    } else {
+                        $_SESSION['mensagem'] = "Não é possível excluir a marca porque existem dados vinculados.";
+                    }
+                } catch (mysqli_sql_exception $erro_contagem) {
+                    $_SESSION['mensagem'] = "Não é possível excluir a marca porque existem dados vinculados.";
+                }
+            } else {
+                $_SESSION['mensagem'] = "Erro ao excluir marca.";
             }
         }
 
