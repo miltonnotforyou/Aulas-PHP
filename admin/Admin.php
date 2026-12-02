@@ -13,7 +13,7 @@ if (!isset($_SESSION))
     if (!isset($_SESSION['USER']))
         {
             $_SESSION['naoAutorizado'] = "Apenas usuários autenticados podem acessar o painel administrativo."; // Armazenando a mensagem de erro na sessão para exibir na página de login
-            header("Location: index.php"); // Redireciona para a página de login se o usuário não estiver autenticado
+            header("Location: Index.php"); // Redireciona para a página de login se o usuário não estiver autenticado
             
         }
     // Configuração da data de hoje em Português
@@ -165,7 +165,7 @@ if (!isset($_SESSION))
 
   <?php
     #Início TOPO
-    include('topo.php');
+    include('Topo.php');
     #Final TOPO
   ?>
 
@@ -173,13 +173,13 @@ if (!isset($_SESSION))
     <div class="row">
       <?php
         #Início MENU
-        include('navegacao.php');
+        include('Navegacao.php');
         #Final MENU
       ?>
 
       <div class="ms-auto col-lg-10 px-md-4">
         <?php
-          include('log.php');
+          include('Log.php');
         ?>
 
         <div>
