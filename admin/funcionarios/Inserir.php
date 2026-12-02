@@ -3,7 +3,7 @@
   require_once __DIR__ .'/../../conexao/conecta.php';
 
 // Verificando se o usuário está autenticado para permitir o acesso à página de administração
-  include_once '../Usuario_admin.php'; // Verifica se o usuário é administrador (tipo 1)
+  include_once '../Usuario_Admin.php'; // Verifica se o usuário é administrador (tipo 1)
 
 ?>
 
@@ -35,7 +35,7 @@
 
   <?php
     #Início TOPO
-    include('../topo.php');
+    include('../Topo.php');
     #Final TOPO
   ?>
 
@@ -43,14 +43,14 @@
     <div class="row">
       <?php
         #Início MENU
-        include('../navegacao.php');
+        include('../Navegacao.php');
         #Final MENU
       ?>
 
       <main class="ms-auto col-lg-10 px-md-4">
          <?php
-          include('../log.php');
-          include('../mensagem.php');
+          include('../Log.php');
+          include('../Mensagem.php');
         ?>
         
         <div class="card">

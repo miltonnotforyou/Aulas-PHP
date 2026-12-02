@@ -22,18 +22,18 @@
 </head>
 <body>
 
-  <?php include('../topo.php'); 
+  <?php include('../Topo.php');
   ?>
 
   <div class="container-fluid">
     <div class="row">
-      <?php include('../navegacao.php'); 
+      <?php include('../Navegacao.php');
       ?>
 
       <main class="ms-auto col-lg-10 px-md-4">
         <?php 
-        include('../log.php');
-        include('../mensagem.php');
+        include('../Log.php');
+        include('../Mensagem.php');
         ?>
         
         <div class="card">

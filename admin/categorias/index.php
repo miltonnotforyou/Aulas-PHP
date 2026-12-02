@@ -25,7 +25,7 @@
 
   <?php
     #Início TOPO
-    include('../topo.php');
+    include('../Topo.php');
     #Final TOPO
   ?>
 
@@ -33,14 +33,14 @@
     <div class="row">
       <?php
         #Início MENU
-        include('../navegacao.php');
+        include('../Navegacao.php');
         #Final MENU
       ?>
 
       <main class="ms-auto col-lg-10 px-md-4">
         <?php
-          include('../log.php');
-          include('../mensagem.php');
+          include('../Log.php');
+          include('../Mensagem.php');
         
         ?>
         

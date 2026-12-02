@@ -34,7 +34,7 @@
 
   <?php /* Barra superior do sistema */
     #Início TOPO
-    include('../topo.php');
+    include('../Topo.php');
     #Final TOPO
   ?>
 
@@ -42,15 +42,15 @@
     <div class="row">
       <?php
         #Início MENU
-        include('../navegacao.php'); /* Menu lateral esquerdo */
+        include('../Navegacao.php'); /* Menu lateral esquerdo */
         #Final MENU
       ?>
 
     <!-- Área de conteúdo principal — 10 colunas Bootstrap -->
       <main class="ms-auto col-lg-10 px-md-4">
         <?php
-          include('../log.php'); // Registra acesso do usuário
-          include('../mensagem.php'); // Exibe mensagens de sucesso/erro armazenadas na sessão
+          include('../Log.php'); // Registra acesso do usuário
+          include('../Mensagem.php'); // Exibe mensagens de sucesso/erro armazenadas na sessão
         ?>
         
          <!-- Cabeçalho do card com título e botão de cadastro -->
