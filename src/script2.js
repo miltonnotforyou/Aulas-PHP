@@ -100,7 +100,7 @@ function buscarAdmin() {
 
     // Se tiver algo digitado, envia pro PHP
     $.ajax({
-        url: '../buscaadmin.php', 
+        url: '../BuscaAdmin.php',
         type: 'POST',
         data: { pesquisa: termoPesquisa },
         success: function(data) {

@@ -2,6 +2,12 @@
 // Caminho da conexão com o banco de dados
 require_once __DIR__ . '/conexao/conecta.php';
 
+// Esta busca retorna dados internos e deve ficar restrita a usuários autenticados.
+if (empty($_SESSION['USER'])) {
+    http_response_code(403);
+    exit;
+}
+
 $termo = isset($_POST['pesquisa']) ? trim($_POST['pesquisa']) : '';
 
 // Se o usuário apagou a pesquisa, não fazemos nada
