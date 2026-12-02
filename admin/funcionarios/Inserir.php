@@ -69,7 +69,7 @@
                
 
                <div class="card-body">
-                    <form action="acoes.php" method="post" enctype="multipart/form-data"> <!-- enctype necessário para upload de arquivos -->
+                    <form action="Acoes.php" method="post" enctype="multipart/form-data"> <!-- enctype necessário para upload de arquivos -->
                         
                         <div class="hr ms-5">
                             <h6>Dados Pessoais</h6>

@@ -1,4 +1,4 @@
-<?php 
+<?php
   // ============================================================
   // ARQUIVO: busca_funcionarios.php (chamado via AJAX)
   // FUNÇÃO: Recebe filtros, consulta o banco e devolve as linhas
@@ -34,9 +34,9 @@
   // funcionario.nome na hora de ler os resultados.
   // WHERE 1=1 é um truque: sempre verdadeiro, permite adicionar
   // AND's opcionais sem precisar checar se é o primeiro filtro.
-  $sql = "SELECT funcionario.*, cargo.nome AS cargo_nome 
-          FROM funcionario 
-          LEFT JOIN cargo ON funcionario.codigo_cargo = cargo.codigo_cargo 
+  $sql = "SELECT funcionario.*, cargo.nome AS cargo_nome
+          FROM funcionario
+          LEFT JOIN cargo ON funcionario.codigo_cargo = cargo.codigo_cargo
           WHERE 1=1";
 
   // ============================================================
@@ -73,7 +73,7 @@
   // Ex: buscar "il" encontra "Milton", "Milena", "Gilberto", etc.
   if (!empty($nome)) {
       $sql .= " AND (funcionario.nome LIKE '%" . mysqli_real_escape_string($conexao, $nome) . "%' OR funcionario.nome_social LIKE '%" . mysqli_real_escape_string($conexao, $nome) . "%')";
-      
+
   }
 
   // Ordena o resultado por nome em ordem crescente (A → Z)
@@ -113,16 +113,16 @@
                senão usa uma imagem placeholder padrão.
                htmlspecialchars() evita XSS ao exibir o nome do arquivo. -->
           <td class="table-light">
-            <?php 
+            <?php
               if (!empty($funcionario['foto'])) {
-                echo '<img src="../../images/' . htmlspecialchars($funcionario['foto']) . '" 
-                      alt="Foto do Funcionário" 
-                      class="rounded-circle shadow-sm" 
+                echo '<img src="../../images/' . htmlspecialchars($funcionario['foto']) . '"
+                      alt="Foto do Funcionário"
+                      class="rounded-circle shadow-sm"
                       style="width: 50px; height: 50px; object-fit: cover;">';
               } else {
-                echo '<img src="../../assets/img/placeholder-funcionario.png" 
-                      alt="Foto padrão" 
-                      class="rounded-circle shadow-sm" 
+                echo '<img src="../../assets/img/placeholder-funcionario.png"
+                      alt="Foto padrão"
+                      class="rounded-circle shadow-sm"
                       style="width: 50px; height: 50px; object-fit: cover;">';
               }
             ?>
@@ -130,11 +130,11 @@
 
           <!-- Nome do funcionário (Exibe Nome Social se existir) -->
           <td class="table-light">
-            <?php 
+            <?php
               // Verifica se o nome_social não está vazio. Se não estiver, usa ele. Se estiver, usa o nome normal.
               $nome_exibicao = !empty($funcionario['nome_social']) ? $funcionario['nome_social'] : $funcionario['nome'];
-              
-              echo htmlspecialchars($nome_exibicao); 
+
+              echo htmlspecialchars($nome_exibicao);
             ?>
           </td>
 
@@ -149,10 +149,10 @@
                para o texto legível. strtoupper() garante que 'm' e 'M'
                sejam tratados da mesma forma. -->
           <td class="table-light">
-            <?php 
+            <?php
               $sexoFormatado = strtoupper($funcionario['sexo']);
-              if      ($sexoFormatado == 'M') { echo 'Masculino'; } 
-              elseif  ($sexoFormatado == 'F') { echo 'Feminino'; } 
+              if      ($sexoFormatado == 'M') { echo 'Masculino'; }
+              elseif  ($sexoFormatado == 'F') { echo 'Feminino'; }
               else                            { echo 'Não Informado'; }
             ?>
           </td>
@@ -171,7 +171,7 @@
           <!-- Status: exibido como badge colorido do Bootstrap.
                1 = verde (Ativo), qualquer outro = vermelho (Inativo) -->
           <td class="table-light">
-            <?php 
+            <?php
               if ($funcionario['status'] == 1) {
                 echo '<span class="badge rounded-pill bg-success">Ativo</span>';
               } else {
@@ -187,17 +187,17 @@
                Passam o código do funcionário via GET na URL de destino. -->
           <td class="table-light">
             <!-- Link para a página de edição, passando o código do funcionário na URL. O botão tem um ícone de lápis e um título "Editar" para acessibilidade.  -->
-            <a href="editar.php?codigo_funcionario=<?php echo $funcionario['codigo_funcionario']; ?>" 
-               class="btn btn-outline-success btn-sm" 
+            <a href="Editar.php?codigo_funcionario=<?php echo $funcionario['codigo_funcionario']; ?>"
+               class="btn btn-outline-success btn-sm"
                title="Editar">
               <i class="bi bi-pencil"></i> <!-- Ícone de lápis (Bootstrap Icons) -->
             </a>
-            
+
           <!-- Botões de ação: Excluir. -->
-            <form action="acoes.php" method="POST" class="d-inline">
-              <button type="submit" class="btn btn-outline-danger btn-sm" title="Excluir" 
-                      name="deletar_funcionario" 
-                      value="<?php echo $funcionario['codigo_funcionario']; ?>" 
+            <form action="Acoes.php" method="POST" class="d-inline">
+              <button type="submit" class="btn btn-outline-danger btn-sm" title="Excluir"
+                      name="deletar_funcionario"
+                      value="<?php echo $funcionario['codigo_funcionario']; ?>"
                       onclick="return confirm('Tem certeza que deseja excluir o funcionário <?php echo htmlspecialchars($funcionario['nome']); ?>?');">
                 <i class="bi bi-trash"></i>
               </button>
@@ -205,7 +205,7 @@
 
             </td>
         </tr>
-<?php 
+<?php
       } // Fim do while — próxima linha do resultado
 
   } else {

@@ -131,35 +131,34 @@ if(isset($_POST['editar']) && $_POST['editar'] === 'editar_cliente')
 
 ####################################### EXCLUINDO cliente #######################################
     
-    if(isset($_POST['deletar_cliente'])) 
+    if(isset($_POST['deletar_cliente']))
     {
-        $codigo = intval($_POST['deletar_cliente']); 
-
+        $codigo = intval($_POST['deletar_cliente']);
         $sql = "DELETE FROM cliente WHERE codigo_cliente = $codigo";
 
-        if(mysqli_query($conexao, $sql)) {
-            $_SESSION['mensagem'] = "cliente excluído com sucesso!";
-        } else {
-            $numero_erro = mysqli_errno($conexao);
-
-            if($numero_erro == 1451) {
-                // 1. O banco bloqueou a exclusão. Agora, vamos contar quantos registros estão atrapalhando.
-             
-                $sql_conta = "SELECT COUNT(*) AS total FROM venda WHERE codigo_cliente = $codigo";
-                $resultado_conta = mysqli_query($conexao, $sql_conta);
-                
-                if($resultado_conta) {
-                    $linha = mysqli_fetch_assoc($resultado_conta);
-                    $quantidade = $linha['total'];
-                    
-                    $_SESSION['mensagem'] = "Aviso: Você não pode excluir este cliente. Existem $quantidade venda(s) vinculada(s) a este cliente.";
-                } else {
-                    // Caso a consulta de contagem falhe por algum motivo
-                    $_SESSION['mensagem'] = "Aviso: Você não pode excluir este cliente, pois existem dados vinculados a ele.";
-                }
-
+        try {
+            if (mysqli_query($conexao, $sql)) {
+                $_SESSION['mensagem'] = "Cliente excluído com sucesso!";
             } else {
-                $_SESSION['mensagem'] = "Erro ao excluir cliente!";
+                $_SESSION['mensagem'] = "Não foi possível excluir o cliente.";
+            }
+        } catch (mysqli_sql_exception $e) {
+            if ((int) $e->getCode() === 1451) {
+                try {
+                    $sql_conta = "SELECT COUNT(*) AS total FROM venda WHERE codigo_cliente = $codigo";
+                    $resultado_conta = mysqli_query($conexao, $sql_conta);
+                    $linha = $resultado_conta ? mysqli_fetch_assoc($resultado_conta) : null;
+                    if ($linha) {
+                        $quantidade = (int) $linha['total'];
+                        $_SESSION['mensagem'] = "Não é possível excluir este cliente. Existem $quantidade venda(s) vinculada(s).";
+                    } else {
+                        $_SESSION['mensagem'] = "Não é possível excluir este cliente porque existem dados vinculados a ele.";
+                    }
+                } catch (mysqli_sql_exception $erro_contagem) {
+                    $_SESSION['mensagem'] = "Não é possível excluir este cliente porque existem dados vinculados a ele.";
+                }
+            } else {
+                $_SESSION['mensagem'] = "Erro ao excluir cliente.";
             }
         }
 

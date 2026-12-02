@@ -160,35 +160,34 @@ if(isset($_POST['cadastrar']) && $_POST['cadastrar'] === 'cadastrar_funcionario'
 
     ####################################### EXCLUINDO FUNCIONÁRIO #######################################
     
-    if(isset($_POST['deletar_funcionario'])) 
+    if(isset($_POST['deletar_funcionario']))
     {
-        $codigo = intval($_POST['deletar_funcionario']); 
-
+        $codigo = intval($_POST['deletar_funcionario']);
         $sql = "DELETE FROM funcionario WHERE codigo_funcionario = $codigo";
 
-        if(mysqli_query($conexao, $sql)) {
-            $_SESSION['mensagem'] = "Funcionário excluído com sucesso!";
-        } else {
-            $numero_erro = mysqli_errno($conexao);
-
-            if($numero_erro == 1451) {
-                // 1. O banco bloqueou a exclusão. Agora, vamos contar quantos registros estão atrapalhando.
-              
-                $sql_conta = "SELECT COUNT(*) AS total FROM venda WHERE codigo_funcionario = $codigo";
-                $resultado_conta = mysqli_query($conexao, $sql_conta);
-                
-                if($resultado_conta) {
-                    $linha = mysqli_fetch_assoc($resultado_conta);
-                    $quantidade = $linha['total'];
-                    
-                    $_SESSION['mensagem'] = "Aviso: Você não pode excluir este funcionário. Existem $quantidade venda(s) vinculado(s) a este funcionário.";
-                } else {
-                    // Caso a consulta de contagem falhe por algum motivo
-                    $_SESSION['mensagem'] = "Aviso: Você não pode excluir este funcionário, pois existem dados vinculados a ele.";
-                }
-
+        try {
+            if (mysqli_query($conexao, $sql)) {
+                $_SESSION['mensagem'] = "Funcionário excluído com sucesso!";
             } else {
-                $_SESSION['mensagem'] = "Erro ao excluir funcionário!";
+                $_SESSION['mensagem'] = "Não foi possível excluir o funcionário.";
+            }
+        } catch (mysqli_sql_exception $e) {
+            if ((int) $e->getCode() === 1451) {
+                try {
+                    $sql_conta = "SELECT COUNT(*) AS total FROM venda WHERE codigo_funcionario = $codigo";
+                    $resultado_conta = mysqli_query($conexao, $sql_conta);
+                    $linha = $resultado_conta ? mysqli_fetch_assoc($resultado_conta) : null;
+                    if ($linha) {
+                        $quantidade = (int) $linha['total'];
+                        $_SESSION['mensagem'] = "Não é possível excluir este funcionário. Existem $quantidade venda(s) vinculada(s).";
+                    } else {
+                        $_SESSION['mensagem'] = "Não é possível excluir este funcionário porque existem dados vinculados a ele.";
+                    }
+                } catch (mysqli_sql_exception $erro_contagem) {
+                    $_SESSION['mensagem'] = "Não é possível excluir este funcionário porque existem dados vinculados a ele.";
+                }
+            } else {
+                $_SESSION['mensagem'] = "Erro ao excluir funcionário.";
             }
         }
 
