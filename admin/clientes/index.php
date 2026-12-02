@@ -59,7 +59,7 @@
             <h4 class="m-0">Clientes</h4>
 
             <!-- Botão que leva para a página de cadastro de novo funcionário -->
-            <a href="inserir.php" class="btn btn-light btn-sm">
+            <a href="Inserir.php" class="btn btn-light btn-sm">
               <i class="bi bi-plus"></i> Adicionar
             </a>
           </div>

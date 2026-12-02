@@ -1,4 +1,4 @@
-<?php 
+<?php
   // Conexão com o banco de dados
   require_once __DIR__ .'/../../conexao/conecta.php';
 
@@ -49,15 +49,15 @@
           include('../Log.php');
           include('../Mensagem.php');
 
-          if(isset($_GET['codigo_cliente']) && $_GET['codigo_cliente'] != '')          
+          if(isset($_GET['codigo_cliente']) && $_GET['codigo_cliente'] != '')
         {
 
           $codigo = intval($_GET['codigo_cliente']); // Recebe o código via GET
-          $sql = "SELECT * FROM cliente WHERE codigo_cliente = $codigo"; 
-          $query = mysqli_query($conexao, $sql); 
-          $cliente = mysqli_fetch_assoc($query); 
+          $sql = "SELECT * FROM cliente WHERE codigo_cliente = $codigo";
+          $query = mysqli_query($conexao, $sql);
+          $cliente = mysqli_fetch_assoc($query);
         ?>
-        
+
         <div class="card">
           <div class="card-header d-flex justify-content-between" style="background-color: #2b3d4f; color: white;">
             <h4 class="m-0">Editar Cliente</h4>
@@ -68,18 +68,18 @@
           </div>
 
           <div class="card-body">
-            <form action="acoes.php" method="post" enctype="multipart/form-data"> 
-                        
-                <div class="row">       
+            <form action="Acoes.php" method="post" enctype="multipart/form-data">
+
+                <div class="row">
                     <div class="col-8 hr mt-1">
                         <h6>Dados Pessoais</h6>
                     </div>
-                                                
+
                     <div class="row mt-2">
                         <div class="col-2 mt-2">
                             <label for="data_cadastro"><strong class="text-danger">*</strong> Data Cadastro</label>
                             <input type="date" name="data_cadastro" id="data_cadastro" class="form-control" value="<?php echo date('Y-m-d', strtotime($cliente['data_cadastro'])); ?>" readonly>
-                        </div>                               
+                        </div>
                         <div class="col-5 mt-2">
                             <label for="nome"><strong class="text-danger">*</strong> Nome</label>
                             <input type="text" name="nome" id="nome" class="form-control" maxlength="60" value="<?php echo htmlspecialchars($cliente['nome']); ?>" required>
@@ -115,13 +115,13 @@
                             <input type="text" name="RG" id="RG" class="form-control" placeholder="00.000.000-A" maxlength="12" data-mask="00.000.000-A" value="<?php echo $cliente['rg']; ?>">
                         </div>
                     </div>
-                            
-                    <div class="row mt-3 mb-4"> 
+
+                    <div class="row mt-3 mb-4">
                         <div class="hr">
                             <hr>
                             <h6>Endereço</h6>
                         </div>
-                                            
+
                         <div class="col-md-2 mt-2">
                             <label for="cep"><strong class="text-danger">*</strong> CEP</label>
                             <input type="text" name="cep" id="cep" class="form-control" placeholder="00000-000" maxlength="9" required data-mask="00000-000" onblur="pesquisacep(this.value);" value="<?php echo htmlspecialchars($cliente['cep'] ?? $cliente['CEP'] ?? ''); ?>">
@@ -132,12 +132,12 @@
                             <input type="text" name="endereco" id="rua" class="form-control" maxlength="70" required value="<?php echo htmlspecialchars($cliente['endereco']); ?>">
                         </div>
 
-                        <div class="col-md-2 mt-2">                    
+                        <div class="col-md-2 mt-2">
                             <label for="numero"><strong class="text-danger">*</strong> Número</label>
                             <input type="text" name="numero" id="numero" class="form-control" maxlength="4" required value="<?php echo htmlspecialchars($cliente['numero']); ?>">
                         </div>
 
-                        <div class="col-md-2 mt-2"> 
+                        <div class="col-md-2 mt-2">
                             <label for="complemento"> Complemento</label>
                             <input type="text" name="complemento" id="complemento" class="form-control" maxlength="40" value="<?php echo htmlspecialchars($cliente['complemento']); ?>">
                         </div>
@@ -187,12 +187,12 @@
                         </div>
                     </div>
 
-                    <div class="row mt-2 mb-4"> 
+                    <div class="row mt-2 mb-4">
                         <div class="hr">
                             <hr>
                             <h6>Dados de Contato</h6>
                         </div>
-                
+
                         <div class="col-4 mt-2">
                             <label for="telefone_residencial">Telefone Residencial</label>
                             <input type="text" name="telefone_residencial" id="telefone_residencial" class="form-control" placeholder="(00) 0000-0000" maxlength="13" data-mask="(00) 0000-0000" value="<?php echo htmlspecialchars($cliente['telefone_residencial']); ?>">
@@ -219,35 +219,35 @@
                                 <option value="0" <?php if($cliente['status'] == 0) echo 'selected'; ?>>Inativo</option>
                             </select>
                         </div>
-                                                               
+
                         <div class="col-3 mt-2 d-flex align-items-end">
                             <input type="hidden" name="editar" value="editar_cliente">
                             <input type="hidden" name="codigo_cliente" value="<?php echo $codigo; ?>">
-                            
-                            <input type="submit" value="Editar" class="btn btn-dark"> 
+
+                            <input type="submit" value="Editar" class="btn btn-dark">
                         </div>
-                    </div>   
-                </div>                  
+                    </div>
+                </div>
             </form>
           </div>
         </div>
-        
-      <?php 
+
+      <?php
         } else {
             echo '<div class="alert alert-warning text-center mt-4 mx-3">Nenhum cliente selecionado para edição!</div>';
         }
-      ?>   
+      ?>
 
       </main>
     </div>
   </div>
 
-  <?php 
-    if(isset($conexao)) mysqli_close($conexao); 
+  <?php
+    if(isset($conexao)) mysqli_close($conexao);
   ?>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
   <script src= "../../assets/js/jquery.mask.js"></script>
