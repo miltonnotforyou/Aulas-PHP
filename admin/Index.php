@@ -29,7 +29,7 @@ if (!isset($_SESSION))
   
 
   <!-- FAVICON -->
-    <link rel="shortcut icon" href="../../logo/logotipo_light.png" type="image/x-icon">
+    <link rel="shortcut icon" href="../logo/logotipo_light.png" type="image/x-icon">
 
 
 </head>
@@ -38,7 +38,7 @@ if (!isset($_SESSION))
   <main class="form-signin text-center">
     <!-- Formulário de login -->
    
-    <form action="login.php" method="POST">      
+    <form action="Login.php" method="POST">
       <img class="mb-4" src="../logo/logotipo_light.png" alt="Logo da IOT Store" width="72" height="72">
       <h2 class="h3 mb-3 text-light">Faça seu Login</h2>
      <!-- Campos de entrada para usuário e senha, ambos com validação de preenchimento obrigatório -->

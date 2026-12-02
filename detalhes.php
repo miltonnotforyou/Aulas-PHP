@@ -52,7 +52,7 @@ if(isset($_GET['id']) && !empty($_GET['id'])) {
     <!-- Arquivo de Estilos CSS -->
     <link rel="stylesheet" href="./src/style.css" />
     <!-- FAVICON -->
-    <link rel="shortcut icon" href="../IOT_Store/logo/logotipo_light.png" type="image/x-icon">
+    <link rel="shortcut icon" href="./logo/logotipo_light.png" type="image/x-icon">
 </head>
 <body>
     
@@ -282,7 +282,7 @@ if(isset($_GET['id']) && !empty($_GET['id'])) {
         <div class="cartao-produto">
           <div class="cartao-imagem">
             <a href="detalhes.php?id=<?php echo $relacionado['codigo_produto']; ?>">
-              <img src="./Produtos/<?php echo $relacionado['foto']; ?>" alt="<?php echo $relacionado['nome']; ?>">
+              <img src="./images/<?php echo $relacionado['foto']; ?>" alt="<?php echo $relacionado['nome']; ?>">
             </a>
           </div>
           <div class="cartao-info">

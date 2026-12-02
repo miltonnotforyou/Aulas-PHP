@@ -86,7 +86,7 @@ if (isset($_POST['aplicar_cupom']) && !empty($_POST['codigo_cupom'])) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
     <!-- Arquivo de Estilos CSS -->
     <link rel="stylesheet" href="./src/style.css" />
-    <link rel="shortcut icon" href="../IOT_Store/logo/logotipo_light.png" type="image/x-icon">
+    <link rel="shortcut icon" href="./logo/logotipo_light.png" type="image/x-icon">
 </head>
 <body>
     

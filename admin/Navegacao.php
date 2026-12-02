@@ -1,19 +1,4 @@
-<?php 
-// Retorna o caminho da URL após o domínio, por exemplo: "/INFO_52/IOT_Store/admin/produtos/"
-$url_parcial = $_SERVER['REQUEST_URI'];
-// Verifica o caminho exemplo "/INFO_52/IOT_Store/admin/produtos/"
-// 0 => ""
-// 1 => "INFO_52"
-// 2 => "IOT_Store"
-// 3 => "admin"
-// 4 => "produtos"
-$caminho = explode("/", $url_parcial);
-
-$url = "http://" . $_SERVER['HTTP_HOST'] // Retorna o domínio, por exemplo: "localhost"
- . "/" . $caminho[1] // Retorna a primeira parte do caminho, por exemplo: "INFO_52"
- . "/" . $caminho[2]; // Retorna a segunda parte do caminho, por exemplo: "IOT_Store"
- 
-?>
+<?php require_once __DIR__ . '/base_path.php'; ?>
 
 <!-- Navegação lateral -->
 <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block sidebar collapse" style="background-color: #2b3d4f;">
@@ -24,15 +9,15 @@ $url = "http://" . $_SERVER['HTTP_HOST'] // Retorna o domínio, por exemplo: "lo
     
     <ul class="nav flex-column">
       <li class="nav-item">
-        <!-- O link para a página inicial do admin.php é construído usando a variável $url, que contém o caminho base do projeto. -->
-        <a class="nav-link text-white" href="<?php echo $url; ?>/admin/admin.php">
+        <!-- Link para a página inicial do painel administrativo. -->
+        <a class="nav-link text-white" href="<?php echo htmlspecialchars($appBasePath, ENT_QUOTES, 'UTF-8'); ?>/admin/Admin.php">
           <i class="bi bi-house-door-fill"></i>
           Início
         </a>
       </li>
 
       <li class="nav-item">
-        <a class="nav-link text-white" href="<?php echo $url; ?>/admin/cargos/">
+        <a class="nav-link text-white" href="<?php echo htmlspecialchars($appBasePath, ENT_QUOTES, 'UTF-8'); ?>/admin/cargos/">
           <i class="bi bi-person-fill-gear"></i>
           Cargos
         </a>
@@ -42,7 +27,7 @@ $url = "http://" . $_SERVER['HTTP_HOST'] // Retorna o domínio, por exemplo: "lo
           {
             ?>
       <li class="nav-item">
-        <a class="nav-link text-white" href="<?php echo $url; ?>/admin/funcionarios/">
+        <a class="nav-link text-white" href="<?php echo htmlspecialchars($appBasePath, ENT_QUOTES, 'UTF-8'); ?>/admin/funcionarios/">
           <i class="bi bi-person-vcard-fill"></i>
           Funcionários
         </a>
@@ -51,28 +36,28 @@ $url = "http://" . $_SERVER['HTTP_HOST'] // Retorna o domínio, por exemplo: "lo
 
       
       <li class="nav-item">
-        <a class="nav-link text-white" href="<?php echo $url; ?>/admin/categorias/">
+        <a class="nav-link text-white" href="<?php echo htmlspecialchars($appBasePath, ENT_QUOTES, 'UTF-8'); ?>/admin/categorias/">
           <i class="bi bi-stack"></i>
           Categorias
         </a>
       </li>
 
       <li class="nav-item">
-        <a class="nav-link text-white" href="<?php echo $url; ?>/admin/marcas/">
+        <a class="nav-link text-white" href="<?php echo htmlspecialchars($appBasePath, ENT_QUOTES, 'UTF-8'); ?>/admin/marcas/">
           <i class="bi bi-bag-fill"></i>
           Marcas
         </a>
       </li>
       
       <li class="nav-item">
-        <a class="nav-link text-white" href="<?php echo $url; ?>/admin/produtos/">
+        <a class="nav-link text-white" href="<?php echo htmlspecialchars($appBasePath, ENT_QUOTES, 'UTF-8'); ?>/admin/produtos/">
           <i class="bi bi-archive-fill"></i>
           Produtos
         </a>
       </li>
 
       <li class="nav-item">
-        <a class="nav-link text-white" href="<?php echo $url; ?>/admin/clientes/">
+        <a class="nav-link text-white" href="<?php echo htmlspecialchars($appBasePath, ENT_QUOTES, 'UTF-8'); ?>/admin/clientes/">
           <i class="bi bi-people-fill"></i>
           Clientes
         </a>
